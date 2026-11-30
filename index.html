@@ -11,3 +11,65 @@
 <div class="head"><div><h2>빠른 링크</h2><p>본부와 바로 연결되는 작업 공간</p></div></div><nav class="quick"><a href="https://www.notion.so/426b21771aca8100959cf91cd63f5ae9" target="_blank" rel="noopener noreferrer">📁 AI 협업작업대 ↗</a><a href="#office">🗺️ 오피스 맵 ↓</a><button type="button" id="soundQuick">🔈 효과음 설정 ↗</button></nav><footer class="foot"><span><b>GULBI WORKS</b> · KEYRING HEADQUARTERS</span><span>작은 팀, 다정한 아이디어, 단단한 실행 ✨</span></footer></main>
 <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="title" aria-describedby="desc"><article class="modal"><div class="mtop"><span class="micon" id="icon">👑</span><button class="close" id="close" aria-label="닫기">×</button></div><div class="kicker" id="kicker">KEYRING HQ · ROOM</div><h3 id="title"></h3><p id="desc"></p><div class="mnote" id="note"></div><div class="mactions" id="actions"></div></article></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>(()=>{const notion='https://www.notion.so/426b21771aca8100959cf91cd63f5ae9',data={mochi:['👑','모찌 실장 집무실','키링 본부의 흐름을 살피고, 팀이 좋은 일을 해낼 수 있도록 하루의 우선순위를 정리하는 자리예요.','🟢 본부 운영 · 팀의 방향과 오늘 할 일을 함께 정리해요.','오늘의 브리핑 보기','팀원 만나기'],bbok:['🍑','뽁숭 데스크','꼼꼼한 손길로 본부의 실무를 챙기는 뽁숭의 자리예요. 작은 디테일도 놓치지 않고 하나씩 처리해요.','🧾 실무 데스크 · 차분하고 야무지게 진행해요.','뽁숭에게 응원 보내기','실장실 둘러보기'],kung:['🍡','쿵떡 기획 데스크','반짝이는 아이디어를 실행 가능한 계획으로 바꾸는 쿵떡의 자리예요.','💡 기획 데스크 · 아이디어를 실행으로 잇는 공간이에요.','아이디어 한 스푼','회의실 열기'],brain:['💭','브레인스톰 회의실','모찌 실장과 뽁숭, 쿵떡이 아이디어를 나누는 방이에요. 생각은 편하게 꺼내고 다음 행동은 함께 정해요.','🗣️ 회의실 · 좋은 아이디어는 작게라도 바로 적어두기!','브레인스토밍 시작','서류함 열기'],lounge:['☕','키링 라운지','잠깐 멈춰 숨을 고르고 다시 힘을 채우는 공간이에요. 따뜻한 차 한 잔과 함께 여유를 즐겨요.','🌼 라운지 · 쉬는 시간도 본부의 중요한 일정이에요.','라운지 입장하기','오피스 맵 보기']};let on=false,ctx=null,last=null,timer;const veil=document.getElementById('veil'),toast=document.getElementById('toast');function chime(){if(!on)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();let t=ctx.currentTime;[659.25,783.99].forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.055);g.gain.exponentialRampToValueAtTime(.04,t+i*.055+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.055+.2);o.connect(g);g.connect(ctx.destination);o.start(t+i*.055);o.stop(t+i*.055+.22)})}catch(e){}}function say(s){toast.textContent=s;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),2100)}function close(){veil.classList.remove('open');document.body.style.overflow='';if(last)last.focus()}function open(k,src){let d=data[k];if(!d)return;last=src||document.activeElement;document.getElementById('icon').textContent=d[0];document.getElementById('title').textContent=d[1];document.getElementById('desc').textContent=d[2];document.getElementById('note').textContent=d[3];document.getElementById('kicker').textContent=k==='brain'?'KEYRING HQ · IDEAS ROOM':k==='lounge'?'KEYRING HQ · LOUNGE':'KEYRING HQ · TEAM DESK';let box=document.getElementById('actions');box.replaceChildren();let a=document.createElement('button'),b=document.createElement('button');a.className='primary';a.textContent=d[4];b.textContent=d[5];a.onclick=()=>{if(k==='brain')say('브레인스토밍을 시작해요 ✨');else if(k==='lounge')say('라운지에서 잠깐 쉬어가요 ☕');else say('응원과 좋은 기운을 보냈어요 🌱');chime();close()};b.onclick=()=>{if(k==='brain')window.open(notion,'_blank','noopener,noreferrer');else if(k==='lounge')document.getElementById('office').scrollIntoView({behavior:'smooth'});else say('키링 본부에서 만나요 🌱');close()};box.append(a,b);veil.classList.add('open');document.body.style.overflow='hidden';document.getElementById('close').focus();chime()}document.querySelectorAll('[data-room]').forEach(e=>e.addEventListener('click',()=>open(e.dataset.room,e)));document.getElementById('close').onclick=close;veil.onclick=e=>{if(e.target===veil)close()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&veil.classList.contains('open'))close();if(e.key==='Tab'&&veil.classList.contains('open')){let f=veil.querySelectorAll('button'),first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});document.getElementById('tour').onclick=()=>{document.getElementById('office').scrollIntoView({behavior:'smooth'});chime()};document.getElementById('soundQuick').onclick=()=>document.getElementById('sound').focus();document.getElementById('sound').onclick=e=>{on=!on;e.currentTarget.classList.toggle('on',on);e.currentTarget.setAttribute('aria-pressed',String(on));document.getElementById('soundIcon').textContent=on?'🔊':'🔈';document.getElementById('soundLabel').textContent=on?'소리 켜짐':'소리 켜기';if(on)chime();else if(ctx&&ctx.state==='running')ctx.suspend()}})();</script></body></html>
+
+<script>
+  (()=>{
+    const P='https://kx2yunin-art.github.io/gulbi-office/';
+    const N='https://www.notion.so/426b21771aca8100959cf91cd63f5ae9';
+    const st=document.createElement('style');
+    st.textContent=`
+    .office{perspective:1100px}
+    .stage{perspective:900px;transform-style:preserve-3d;transition:transform .18s;transform:rotateX(var(--ky,0deg)) rotateY(var(--kx,0deg))}
+    .stage:before{content:"";position:absolute;inset:-15%;z-index:1;pointer-events:none;background:radial-gradient(ellipse,#d8ffbd30,transparent 58%);animation:khGlow 8s ease-in-out infinite alternate}
+    @keyframes khGlow{to{opacity:.4;transform:scale(1.04)}}
+    .office-img{transform:translateZ(-12px) scale(1.02)}
+    .pin{transform:translate3d(-50%,-50%,22px);transform-style:preserve-3d;animation:khBob 4s ease-in-out infinite}
+    .pin:hover{transform:translate3d(-50%,-54%,40px) scale(1.04)}
+    .pin.p2{animation-delay:-1s}.pin.p3{animation-delay:-2s}.pin.p4{animation-delay:-.5s}.pin.p5{animation-delay:-2.5s}.pin.p6{animation-delay:-1.5s}
+    @keyframes khBob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+    .office-particles{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
+    .holo-widget{position:absolute;z-index:4;right:12px;top:12px;width:min(180px,31%);padding:10px;border:1px solid #c9f8d488;border-radius:15px;background:#153c3be0;color:#e7fff3;box-shadow:0 12px 30px #102e2852;backdrop-filter:blur(10px);font-size:8px;transform:translateZ(40px);animation:khHolo 4.6s ease-in-out infinite}
+    .holo-widget div{display:flex;justify-content:space-between;padding:7px 0;border-block:1px solid #c9f8d433;font-size:13px}
+    .holo-widget span{display:flex;flex-direction:column}.holo-widget small{font-size:6px}
+    .holo-widget i{font-style:normal;color:#b8fff0;animation:khGlow 1s infinite alternate}
+    @keyframes khHolo{50%{translate:0 -5px;rotate:-.7deg}}
+    .hq-shortcut{background:#eef8e9;color:#436a4b;text-decoration:none}
+    .notion-shortcut{background:#fff8df;color:#765d26;text-decoration:none}
+    .pickle-room{border-color:#bcdab6!important;background:linear-gradient(135deg,#f3faed,#fffdf3)!important}
+    .quick .pickle-quick{background:#eef8e9;color:#436a4b}
+    .quick .notion-quick{background:#fff8df;color:#765d26}
+    .veil{perspective:1100px}
+    .modal{transform-style:preserve-3d;backface-visibility:hidden;transform:translateY(12px) scale(.98) rotateX(-4deg) rotateY(4deg)}
+    @media(max-width:740px){.topright{flex-wrap:wrap;justify-content:flex-end}.hq-shortcut,.notion-shortcut{font-size:8px;padding:7px}.holo-widget{width:min(155px,38%)}}
+    @media(prefers-reduced-motion:reduce){.stage:before,.pin,.holo-widget,.holo-widget i{animation:none!important}.stage{transition:none}}
+    `;
+    document.head.append(st);
+    const header=document.querySelector('.topright');
+    function mk(parent,url,cls,label,base=''){const a=document.createElement('a');a.className=(base?base+' ':'')+cls;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;parent.prepend(a)}
+    mk(header,N,'notion-shortcut','📁 노션 AI 협업 작업대 바로가기','pill');
+    mk(header,P,'hq-shortcut','🥒 피클 본사 바로가기','pill');
+    const rooms=document.querySelector('.rooms');
+    const room=document.createElement('a');room.className='room file pickle-room';room.href=P;room.target='_blank';room.rel='noopener noreferrer';
+    room.innerHTML='<span class="ico">🥒</span><span class="copy"><strong>피클 본사 바로가기</strong><small>굴비 비서실 · 3D 클레이 오피스</small></span><span class="arrow">↗</span>';rooms.append(room);
+    const quick=document.querySelector('.quick');
+    mk(quick,N,'notion-quick','📁 노션 AI 협업 작업대 바로가기');
+    mk(quick,P,'pickle-quick','🥒 피클 본사 바로가기 ↗');
+    const s=document.querySelector('.stage');
+    const c=document.createElement('canvas');c.className='office-particles';c.setAttribute('aria-hidden','true');s.prepend(c);
+    const h=document.createElement('div');h.className='holo-widget';h.setAttribute('aria-hidden','true');
+    h.innerHTML='<b>● HQ SIGNAL · ACTIVE</b><div><span>03<small>KEYRING</small></span><span>06<small>SPACES</small></span><span>01<small>NOTION</small></span></div><i>▂ ▅ ▃ ▇ ▄ · IDEAS → ACTION</i>';s.append(h);
+    const g=c.getContext('2d');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w=0,H=0,d=1,ps=[];
+    function size(){const r=s.getBoundingClientRect();w=r.width;H=r.height;d=Math.min(devicePixelRatio||1,1.5);c.width=w*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);ps=Array.from({length:40},()=>({x:Math.random()*w,y:Math.random()*H,v:.15+Math.random()*.25,r:1+Math.random()*1.5,a:.2+Math.random()*.3}))}
+    size();new ResizeObserver(size).observe(s);
+    function draw(t){g.clearRect(0,0,w,H);ps.forEach(p=>{if(!reduced)p.y-=p.v;if(p.y<0){p.y=H;p.x=Math.random()*w}g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fillStyle='rgba(205,255,224,'+(p.a*(.6+.4*Math.sin(t*.001+p.x)))+')';g.shadowBlur=7;g.shadowColor='#9affbe';g.fill();g.shadowBlur=0});if(!reduced)requestAnimationFrame(draw)}
+    requestAnimationFrame(draw);
+    if(reduced)return;
+    let x=0,y=0,busy=false;
+    function tilt(e){if(e.pointerType==='touch'&&!e.buttons)return;const r=s.getBoundingClientRect();x=(.5-(e.clientY-r.top)/r.height)*7;y=((e.clientX-r.left)/r.width-.5)*8;if(!busy){busy=true;requestAnimationFrame(()=>{s.style.setProperty('--ky',x+'deg');s.style.setProperty('--kx',y+'deg');busy=false})}}
+    function reset(){s.style.setProperty('--kx','0deg');s.style.setProperty('--ky','0deg')}
+    s.addEventListener('pointermove',tilt,{passive:true});
+    ['pointerleave','pointerup','pointercancel'].forEach(k=>s.addEventListener(k,reset,{passive:true}));
+  })();
+</script>
