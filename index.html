@@ -46,54 +46,56 @@
     </div>
     <div class="caption"><span>✦ 조용히 반짝이는 키링 본부</span><span>이름표를 누르면 자리 표시가 켜져요 · 서류함은 협업 작업대로 연결돼요</span></div>
   </section>
-    <!-- Joke Board -->
+  <!-- Joke Board : Smart Daily Auto-Rotation -->
   <section class="joke-board" aria-label="키링 본부 오늘의 아재개그 9선">
     <div class="joke-header">
-      <h2>🎪 키링 본부 오늘의 아재개그 (매일 아침 9선)</h2>
-      <p>굴비회장님을 위한 키링 본부 3인의 일일 웃음 비타민</p>
+      <h2>🎪 키링 본부 오늘의 아재개그 <span class="joke-date" id="jokeDate">(2026.12.04 기준)</span></h2>
+      <p>굴비회장님을 위한 키링 본부 3인의 일일 웃음 비타민 · 매일 아침 자동으로 돌아가요</p>
     </div>
-    <div class="joke-grid">
-      <article class="joke-card">
-        <h3>👑 모찌 실장 Pick <span class="pick-count">3선</span></h3>
-        <div class="joke-item"><p class="joke-q">Q. 자동차가 길을 가다가 깜짝 놀라면?</p><p class="joke-a">A. 카놀라유 (Car 놀라유!)</p></div>
-        <div class="joke-item"><p class="joke-q">Q. 세상에서 제일 반성을 많이 하는 생선은?</p><p class="joke-a">A. 조기 (다 내 조기(죄기) 때문이야... 하지만 명품이 되면 굴비님!)</p></div>
-        <div class="joke-item"><p class="joke-q">Q. 왕이 쿵 하고 넘어지면?</p><p class="joke-a">A. 킹콩!</p></div>
+    <div class="joke-grid" id="jokeGrid">
+      <article class="joke-card" data-member="mochi">
+        <h3 class="joke-card-title"><span class="joke-badge">👑</span><span class="joke-name">모찌 실장</span></h3>
+        <div class="joke-list"></div>
       </article>
-      <article class="joke-card">
-        <h3>🍑 팀원 뽁숭 Pick <span class="pick-count">3선</span></h3>
-        <div class="joke-item"><p class="joke-q">Q. 신데렐라가 밤에 잠을 못 자면?</p><p class="joke-a">A. 모짜렐라!</p></div>
-        <div class="joke-item"><p class="joke-q">Q. 세상에서 가장 가난한 왕은?</p><p class="joke-a">A. 최저임금!</p></div>
-        <div class="joke-item"><p class="joke-q">Q. 딸기가 회사에서 야근하다 도망치면?</p><p class="joke-a">A. 딸기쨈!</p></div>
+      <article class="joke-card" data-member="bbok">
+        <h3 class="joke-card-title"><span class="joke-badge">🍑</span><span class="joke-name">팀원 뽁숭</span></h3>
+        <div class="joke-list"></div>
       </article>
-      <article class="joke-card">
-        <h3>🍡 팀원 쿵떡 Pick <span class="pick-count">3선</span></h3>
-        <div class="joke-item"><p class="joke-q">Q. 추운 겨울에 오리가 꽁꽁 얼면?</p><p class="joke-a">A. 언덕 (Frozen Duck)!</p></div>
-        <div class="joke-item"><p class="joke-q">Q. 시골 소가 상경해서 서울로 올라가면?</p><p class="joke-a">A. 소설!</p></div>
-        <div class="joke-item"><p class="joke-q">Q. 참다못한 비빔밥이 화가 나면?</p><p class="joke-a">A. 볶음밥!</p></div>
+      <article class="joke-card" data-member="kung">
+        <h3 class="joke-card-title"><span class="joke-badge">🍡</span><span class="joke-name">팀원 쿵떡</span></h3>
+        <div class="joke-list"></div>
       </article>
     </div>
-    <div class="joke-footer">
+    <div class="joke-actions">
+      <button type="button" class="joke-random-btn" id="jokeRandomBtn">🎲 다른 개그 뽑기</button>
       <a class="joke-link" href="https://app.notion.com/p/42cb21771aca8126907fd92ec41c3f49?pvs=204" target="_blank" rel="noopener noreferrer">🎪 노션 아재개그 전체 누적 보드 바로가기</a>
     </div>
+    <p class="joke-note">매일 00:00 자동으로 바뀌어요 · 새로고침 버튼을 누르면 다른 개그도 볼 수 있어요</p>
   </section>
   <style>
     .joke-board{margin:28px 0 0;padding:clamp(18px,3vw,30px);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
     .joke-header{text-align:center;margin-bottom:20px}
     .joke-header h2{margin:0;font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.35;letter-spacing:-.02em;color:#fff6dd;text-shadow:0 3px 18px rgba(0,0,0,.28)}
+    .joke-date{font-size:.82em;color:#ffe9a8;white-space:nowrap}
     .joke-header p{margin:8px 0 0;color:#e6deca;font-size:.92rem}
-    .joke-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .joke-card{padding:16px;border-radius:19px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px rgba(255,255,255,.18)}
-    .joke-card h3{margin:0 0 13px;font-size:.98rem;color:#ffe9a8}
-    .pick-count{display:inline-block;margin-left:5px;padding:2px 8px;border-radius:999px;background:rgba(246,217,139,.16);border:1px solid rgba(246,217,139,.32);font-size:.72rem;color:#fff3cd}
-    .joke-item{margin:0 0 13px;padding:11px 12px;border-radius:13px;background:rgba(10,18,15,.28);border:1px solid rgba(255,255,255,.1)}
-    .joke-item:last-child{margin-bottom:0}
-    .joke-q{margin:0 0 6px;font-size:.84rem;line-height:1.5;color:#f4efe2}
-    .joke-a{margin:0;font-size:.86rem;font-weight:750;line-height:1.55;color:#ffe1a1}
-    .joke-footer{display:flex;justify-content:center;margin-top:20px}
+    .joke-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:stretch}
+    .joke-card{display:flex;flex-direction:column;height:100%;padding:18px;border-radius:19px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px rgba(255,255,255,.18)}
+    .joke-card-title{display:flex;align-items:center;gap:8px;margin:0 0 14px;min-height:30px;font-size:1rem;line-height:1.3;color:#ffe9a8}
+    .joke-badge{flex:0 0 auto}
+    .joke-name{white-space:nowrap}
+    .joke-list{display:flex;flex-direction:column;gap:12px;flex:1}
+    .joke-item{display:flex;flex-direction:column;gap:7px;margin:0;padding:13px 13px 13px 12px;border-radius:13px;background:rgba(10,18,15,.28);border:1px solid rgba(255,255,255,.1)}
+    .joke-item-head{display:flex;align-items:flex-start;gap:10px}
+    .joke-num{flex:0 0 auto;width:30px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;background:rgba(246,217,139,.16);border:1px solid rgba(246,217,139,.34);color:#fff3cd;font-size:.74rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
+    .joke-q{margin:0;flex:1;font-size:.85rem;line-height:1.55;min-height:40px;color:#f4efe2}
+    .joke-a{margin:0;padding:9px 11px;border-radius:10px;background:rgba(246,217,139,.12);border:1px solid rgba(246,217,139,.18);font-size:.86rem;font-weight:750;line-height:1.55;color:#ffe1a1}
+    .joke-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+    .joke-random-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:15px;border:1px solid rgba(255,255,255,.24);background:linear-gradient(135deg,rgba(62,120,90,.9),rgba(30,70,52,.85));color:#fffaf0;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 10px 28px rgba(8,14,12,.25),inset 0 1px rgba(255,255,255,.22);transition:transform .2s,box-shadow .2s,border-color .2s;font-family:inherit}
+    .joke-random-btn:hover,.joke-random-btn:focus-visible{transform:translateY(-3px);box-shadow:0 15px 30px rgba(0,0,0,.32);border-color:rgba(255,230,171,.7);outline:none}
     .joke-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:15px;text-decoration:none;color:#fffaf0;font-weight:800;border:1px solid rgba(255,255,255,.24);background:linear-gradient(135deg,rgba(199,65,67,.88),rgba(112,37,43,.82));box-shadow:0 10px 28px rgba(8,14,12,.25),inset 0 1px rgba(255,255,255,.22);transition:transform .2s,box-shadow .2s,border-color .2s}
     .joke-link:hover,.joke-link:focus-visible{transform:translateY(-3px);box-shadow:0 15px 30px rgba(0,0,0,.32);border-color:rgba(255,230,171,.7);outline:none}
-    @media(max-width:860px){.joke-grid{grid-template-columns:1fr}.joke-card{padding:14px}.joke-header p{font-size:.86rem}}
-    @media(max-width:640px){.joke-board{margin-top:20px;border-radius:20px}.joke-link{width:100%;min-height:46px;padding:11px 12px;font-size:.92rem}}
+    .joke-note{margin:12px 0 0;text-align:center;color:#cfd8cd;font-size:.8rem}
+    @media(max-width:640px){.joke-board{margin-top:20px;border-radius:20px}.joke-actions{flex-direction:column;align-items:stretch}.joke-random-btn,.joke-link{width:100%;min-height:46px;padding:11px 12px;font-size:.92rem}}
   </style>
   <p class="footer-note">따뜻하고 차분한 연말, 오늘의 협업도 포근하게 이어집니다.</p>
 </main>
@@ -110,5 +112,115 @@
   new ResizeObserver(resize).observe(frame);resize();if(!reduce)draw();
 })();
 </script>
+<script>
+// Smart Daily Auto-Rotation Engine — deterministic daily rotation + manual shuffle
+(function(){
+  var POOLS = {
+    mochi: [
+      {q:"자동차가 길을 가다가 깜짝 놀라면?", a:"카놀라유 (Car 놀라유!)"},
+      {q:"세상에서 제일 반성을 많이 하는 생선은?", a:"조기 (다 내 조기 때문이야... 명품이 되면 굴비님!)"},
+      {q:"왕이 쿵 하고 넘어지면?", a:"킹콩!"},
+      {q:"치과의사가 뽑은 가장 아픈 이는?", a:"이빨 아픈 사람"},
+      {q:"하늘에서 떨어진 우유는?", a:"뽀도득 우유"},
+      {q:"굴비가 춤추면?", a:"굴비초 (굴비 + 초)"},
+      {q:"회장님이 웃는 방법은?", a:"최대한 웃으면 돼요!"},
+      {q:"노트북이 추우면?", a:"쿨쿨한 노트북"},
+      {q:"연필이 슬퍼지면?", a:"연필(연필)이 울어요"},
+      {q:"회사에서 가장 바쁜 책은?", a:"연차 책"}
+    ],
+    bbok: [
+      {q:"신데렐라가 밤에 잠을 못 자면?", a:"모짜렐라!"},
+      {q:"세상에서 가장 가난한 왕은?", a:"최저임금!"},
+      {q:"딸기가 회사에서 야근하다 도망치면?", a:"딸기쨈!"},
+      {q:"감자가 바다에 빠지면?", a:"감자탕 (감자 + 탕)"},
+      {q:"사과가 울면?", a:"사과(사과)해요"},
+      {q:"피클이 춤추면?", a:"피클추 (피클 + 춤)"},
+      {q:"오이가 회사에 오면?", a:"오이(오이)··· 오이 데스크!"},
+      {q:"팀원 뽁숭의 좌우명은?", a:"뽁숭뽁숭 웃음뽁숭"},
+      {q:"컴퓨터가 핫한 이유는?", a:"핫도그를 먹어서"},
+      {q:"쉬는 날 가장 행복한 이는?", a:"쉬는 쉬(kkky) 행복한 사람"}
+    ],
+    kung: [
+      {q:"추운 겨울에 오리가 꽁꽁 얼면?", a:"언덕 (Frozen Duck)!"},
+      {q:"시골 소가 상경해서 서울로 올라가면?", a:"소설!"},
+      {q:"참다못한 비빔밥이 화가 나면?", a:"볶음밥!"},
+      {q:"굴비가 학교에 다닐 때?", a:"굴비(굴비) 학교"},
+      {q:"쿵떡이 춤추면?", a:"쿵떡(쿵떡) 춤"},
+      {q:"회가 춤추면?", a:"회춤 (회 + 춤)"},
+      {q:"떡상자가 춤추면?", a:"떡상자(떡상자) 춤"},
+      {q:"企画 팀이 웃는 방법은?", a:"웃으면 돼요!"},
+      {q:"메뉴판이 슬퍼지면?", a:"메뉴판(슬)퍼요"},
+      {q:"의자가 피곤하면?", a:"의자(의자) 쉬어요"}
+    ]
+  };
+  var fmt = function(d){ return d.getFullYear() + "." + String(d.getMonth()+1).padStart(2,"0") + "." + String(d.getDate()).padStart(2,"0"); };
+  var dateEl = document.getElementById("jokeDate");
+  var now = new Date();
+  if(dateEl) dateEl.textContent = "(" + fmt(now) + " 기준)";
+  // deterministic seed from YYYY-MM-DD
+  var ymd = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
+  var seed = 0;
+  for(var i=0;i<ymd.length;i++){ seed = (seed * 31 + ymd.charCodeAt(i)) >>> 0; }
+  function pick(pool, seedVal, offset){
+    var len = pool.length;
+    var start = (seedVal + offset*7) % len;
+    var out = [];
+    var used = {};
+    for(var k=0;k<3 && out.length<3;k++){
+      var idx = (start + k*3 + offset) % len;
+      // ensure uniqueness
+      var guard = 0;
+      while(used[idx] && guard < len){ idx = (idx+1)%len; guard++; }
+      used[idx]=true;
+      out.push(pool[idx]);
+    }
+    // fallback fill
+    var n=0;
+    while(out.length<3 && n<len){ if(!used[n]) out.push(pool[n]); n++; }
+    return out;
+  }
+  var manualSeed = 0;
+  function render(useManual){
+    var cards = document.querySelectorAll("#jokeGrid .joke-card");
+    cards.forEach(function(card){
+      var member = card.getAttribute("data-member");
+      var pool = POOLS[member] || [];
+      var s = useManual ? (seed + manualSeed*997) : seed;
+      var offset = {mochi:0, bbok:1, kung:2}[member] || 0;
+      var selected = pick(pool, s, offset);
+      var list = card.querySelector(".joke-list");
+      if(!list) return;
+      list.innerHTML = "";
+      selected.forEach(function(item, idx){
+        var div = document.createElement("div");
+        div.className = "joke-item";
+        var head = document.createElement("div");
+        head.className = "joke-item-head";
+        var num = document.createElement("span");
+        num.className = "joke-num";
+        num.textContent = "0" + (idx+1);
+        var q = document.createElement("p");
+        q.className = "joke-q";
+        q.textContent = "Q. " + item.q;
+        head.appendChild(num); head.appendChild(q);
+        var a = document.createElement("p");
+        a.className = "joke-a";
+        a.textContent = "A. " + item.a;
+        div.appendChild(head); div.appendChild(a);
+        list.appendChild(div);
+      });
+    });
+  }
+  render(false);
+  var btn = document.getElementById("jokeRandomBtn");
+  if(btn){
+    btn.addEventListener("click", function(){
+      manualSeed++;
+      render(true);
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
