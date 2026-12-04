@@ -46,6 +46,55 @@
     </div>
     <div class="caption"><span>✦ 조용히 반짝이는 키링 본부</span><span>이름표를 누르면 자리 표시가 켜져요 · 서류함은 협업 작업대로 연결돼요</span></div>
   </section>
+    <!-- Joke Board -->
+  <section class="joke-board" aria-label="키링 본부 오늘의 아재개그 9선">
+    <div class="joke-header">
+      <h2>🎪 키링 본부 오늘의 아재개그 (매일 아침 9선)</h2>
+      <p>굴비회장님을 위한 키링 본부 3인의 일일 웃음 비타민</p>
+    </div>
+    <div class="joke-grid">
+      <article class="joke-card">
+        <h3>👑 모찌 실장 Pick <span class="pick-count">3선</span></h3>
+        <div class="joke-item"><p class="joke-q">Q. 자동차가 길을 가다가 깜짝 놀라면?</p><p class="joke-a">A. 카놀라유 (Car 놀라유!)</p></div>
+        <div class="joke-item"><p class="joke-q">Q. 세상에서 제일 반성을 많이 하는 생선은?</p><p class="joke-a">A. 조기 (다 내 조기(죄기) 때문이야... 하지만 명품이 되면 굴비님!)</p></div>
+        <div class="joke-item"><p class="joke-q">Q. 왕이 쿵 하고 넘어지면?</p><p class="joke-a">A. 킹콩!</p></div>
+      </article>
+      <article class="joke-card">
+        <h3>🍑 팀원 뽁숭 Pick <span class="pick-count">3선</span></h3>
+        <div class="joke-item"><p class="joke-q">Q. 신데렐라가 밤에 잠을 못 자면?</p><p class="joke-a">A. 모짜렐라!</p></div>
+        <div class="joke-item"><p class="joke-q">Q. 세상에서 가장 가난한 왕은?</p><p class="joke-a">A. 최저임금!</p></div>
+        <div class="joke-item"><p class="joke-q">Q. 딸기가 회사에서 야근하다 도망치면?</p><p class="joke-a">A. 딸기쨈!</p></div>
+      </article>
+      <article class="joke-card">
+        <h3>🍡 팀원 쿵떡 Pick <span class="pick-count">3선</span></h3>
+        <div class="joke-item"><p class="joke-q">Q. 추운 겨울에 오리가 꽁꽁 얼면?</p><p class="joke-a">A. 언덕 (Frozen Duck)!</p></div>
+        <div class="joke-item"><p class="joke-q">Q. 시골 소가 상경해서 서울로 올라가면?</p><p class="joke-a">A. 소설!</p></div>
+        <div class="joke-item"><p class="joke-q">Q. 참다못한 비빔밥이 화가 나면?</p><p class="joke-a">A. 볶음밥!</p></div>
+      </article>
+    </div>
+    <div class="joke-footer">
+      <a class="joke-link" href="https://app.notion.com/p/42cb21771aca8126907fd92ec41c3f49?pvs=204" target="_blank" rel="noopener noreferrer">🎪 노션 아재개그 전체 누적 보드 바로가기</a>
+    </div>
+  </section>
+  <style>
+    .joke-board{margin:28px 0 0;padding:clamp(18px,3vw,30px);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .joke-header{text-align:center;margin-bottom:20px}
+    .joke-header h2{margin:0;font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.35;letter-spacing:-.02em;color:#fff6dd;text-shadow:0 3px 18px rgba(0,0,0,.28)}
+    .joke-header p{margin:8px 0 0;color:#e6deca;font-size:.92rem}
+    .joke-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .joke-card{padding:16px;border-radius:19px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px rgba(255,255,255,.18)}
+    .joke-card h3{margin:0 0 13px;font-size:.98rem;color:#ffe9a8}
+    .pick-count{display:inline-block;margin-left:5px;padding:2px 8px;border-radius:999px;background:rgba(246,217,139,.16);border:1px solid rgba(246,217,139,.32);font-size:.72rem;color:#fff3cd}
+    .joke-item{margin:0 0 13px;padding:11px 12px;border-radius:13px;background:rgba(10,18,15,.28);border:1px solid rgba(255,255,255,.1)}
+    .joke-item:last-child{margin-bottom:0}
+    .joke-q{margin:0 0 6px;font-size:.84rem;line-height:1.5;color:#f4efe2}
+    .joke-a{margin:0;font-size:.86rem;font-weight:750;line-height:1.55;color:#ffe1a1}
+    .joke-footer{display:flex;justify-content:center;margin-top:20px}
+    .joke-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:15px;text-decoration:none;color:#fffaf0;font-weight:800;border:1px solid rgba(255,255,255,.24);background:linear-gradient(135deg,rgba(199,65,67,.88),rgba(112,37,43,.82));box-shadow:0 10px 28px rgba(8,14,12,.25),inset 0 1px rgba(255,255,255,.22);transition:transform .2s,box-shadow .2s,border-color .2s}
+    .joke-link:hover,.joke-link:focus-visible{transform:translateY(-3px);box-shadow:0 15px 30px rgba(0,0,0,.32);border-color:rgba(255,230,171,.7);outline:none}
+    @media(max-width:860px){.joke-grid{grid-template-columns:1fr}.joke-card{padding:14px}.joke-header p{font-size:.86rem}}
+    @media(max-width:640px){.joke-board{margin-top:20px;border-radius:20px}.joke-link{width:100%;min-height:46px;padding:11px 12px;font-size:.92rem}}
+  </style>
   <p class="footer-note">따뜻하고 차분한 연말, 오늘의 협업도 포근하게 이어집니다.</p>
 </main>
 <script>
